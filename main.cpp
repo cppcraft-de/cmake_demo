@@ -1,5 +1,8 @@
 #include <srcA.hpp>
+#include <srcX.hpp>
 
 int main() {
-    return 0;
+  funA();
+  funX();
+  return 0;
 }
