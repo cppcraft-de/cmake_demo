@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.22)
 
 project(cmake_demo)
 
-add_library(libA STATIC srcA.cpp)
+add_library(libA OBJECT srcA.cpp)
 target_include_directories(libA PUBLIC .)
 
 target_link_libraries(libA PUBLIC libX)
