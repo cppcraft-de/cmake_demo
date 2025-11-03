@@ -1,0 +1,55 @@
+{
+    "version": 8,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 28,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "_mingw_makefiles",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/builds/${presetName}",
+            "generator": "MinGW Makefiles",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": {
+                    "type": "BOOL",
+                    "value": "TRUE"
+                }
+            }
+        },
+        {
+            "name": "Windows",
+            "inherits": [
+                "_mingw_makefiles"
+            ],
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": {
+                    "type": "PATH",
+                    "value": "arm-none-eabi.cmake"
+                },
+                "DEVICE": {
+                    "type": "STRING",
+                    "value": "EFR32FG23B010F512IM48"
+                },
+                "TOOLCHAIN_PREFIX": {
+                    "type": "PATH",
+                    "value": "C:/tools/arm-gnu-toolchain-12.2.rel1-mingw-w64-i686-arm-none-eabi"
+                },
+                "CMAKE_MAKE_PROGRAM": {
+                    "type": "FILEPATH",
+                    "value": "C:\\Program Files\\JetBrains\\CLion 2024.2.3\\bin\\mingw\\bin\\mingw32-make.exe"
+                },
+                "CMAKE_INSTALL_PREFIX": {
+                    "type": "PATH",
+                    "value": "./install"
+                }
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        }
+    ]
+}
