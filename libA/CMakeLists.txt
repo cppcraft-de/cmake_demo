@@ -7,3 +7,5 @@ target_include_directories(libA PUBLIC .)
 
 target_link_libraries(libA PUBLIC libX)
 target_link_libraries(libA PRIVATE libY)
+
+createMergedLib(libA)
